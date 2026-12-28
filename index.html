@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>BLUDS Premier League</title>
 <meta name="claude:search" content="The home of a three-manager fantasy football draft league. Shows the draft standings on a podium, the cup table, each manager's squad and powercards, every gameweek's scores, awards and news page, and a searchable card rulebook. Black, red and gold sports-broadcast look.">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -153,7 +154,7 @@ $('#main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('#main').addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;cat()}});
 function big(src){const d=document.createElement('dialog');d.style.cssText='border:0;padding:0;background:#0b0a0d;max-width:min(1240px,96vw);max-height:94vh;overflow:auto';d.innerHTML=`<button class="btn" style="position:sticky;top:0;left:0">Close</button><img src="${src}" alt="Draft I summary" style="min-width:min(1000px,200vw);max-width:none;width:100%">`;document.body.append(d);d.addEventListener('close',()=>d.remove());d.addEventListener('click',e=>{if(e.target===d||e.target.tagName==='BUTTON')d.close()});d.showModal()}
 setInterval(()=>{const c=$('#cd');if(c&&D)c.textContent=left()},30000);
-fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;const[y,m,dd]=d.updated.split('-');$('#foot').textContent=`BLUDS Premier League. Updated ${new Date(y,m-1,dd).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'})}. Scores come from FPL Draft.`;go()}).catch(()=>{$('#main').innerHTML='<section class="w band"><h1>The league data did not load</h1><p>Refresh the page to try again.</p></section>'});
+fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;const[y,m,dd]=d.updated.split('-');$('#foot').textContent=`BLUDS Premier League. Updated ${new Date(y,m-1,dd).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'})}. Scores come from FPL Draft.`;go()}).catch(()=>{$('#main').innerHTML='<section class="w band"><h1>The league data did not load</h1><p>Refresh the page to try again.</p></section>'});
 }
 </script>
 </body></html>
